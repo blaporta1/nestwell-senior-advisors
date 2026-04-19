@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NestWell Senior Advisors helps families find the right senior care — assisted living, memory care, home care, and more. Free, personalized guidance from real advisors." />
+  <title>NestWell Senior Advisors | Find the Right Senior Care</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="#" class="logo" aria-label="NestWell Senior Advisors home">
+        <span class="logo-icon">🏡</span>
+        <span class="logo-text">Nest<strong>Well</strong></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#care-types">Care Types</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#contact" class="nav-cta">Free Consultation</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-overlay"></div>
+      <div class="container hero-content fade-in">
+        <p class="hero-eyebrow">Trusted Senior Care Guidance</p>
+        <h1>Find the Right Care<br />for Someone You Love</h1>
+        <p class="hero-sub">Our caring advisors help families navigate every senior care option — at no cost to you. Get personalized recommendations within 24 hours.</p>
+
+        <div class="hero-search-card">
+          <p class="search-label">Find care near you</p>
+          <form class="hero-search-form" id="hero-search-form" novalidate>
+            <div class="search-fields">
+              <div class="field-wrap">
+                <label for="care-need">Care Needed</label>
+                <select id="care-need" name="care-need">
+                  <option value="">Select care type…</option>
+                  <option>Assisted Living</option>
+                  <option>Memory Care</option>
+                  <option>Home Care</option>
+                  <option>Independent Living</option>
+                  <option>Skilled Nursing</option>
+                  <option>Respite Care</option>
+                </select>
+              </div>
+              <div class="field-wrap">
+                <label for="zip-code">ZIP Code</label>
+                <input type="text" id="zip-code" name="zip-code" placeholder="Enter ZIP code" maxlength="10" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Search Options <span class="btn-arrow">→</span></button>
+          </form>
+        </div>
+
+        <p class="hero-trust">
+          <span>✓ Free service for families</span>
+          <span>✓ 10,000+ vetted communities</span>
+          <span>✓ Real advisors, real answers</span>
+        </p>
+      </div>
+
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span>Scroll to explore</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <!-- ===== STATS BAR ===== -->
+    <section class="stats-bar" aria-label="Key statistics">
+      <div class="container stats-grid">
+        <div class="stat-item fade-in">
+          <strong>50,000+</strong>
+          <span>Families Helped</span>
+        </div>
+        <div class="stat-item fade-in">
+          <strong>10,000+</strong>
+          <span>Vetted Communities</span>
+        </div>
+        <div class="stat-item fade-in">
+          <strong>4.9★</strong>
+          <span>Average Advisor Rating</span>
+        </div>
+        <div class="stat-item fade-in">
+          <strong>Free</strong>
+          <span>Always Free for Families</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CARE TYPES ===== -->
+    <section class="care-types section-pad" id="care-types">
+      <div class="container">
+        <div class="section-header fade-in">
+          <p class="eyebrow">Explore Your Options</p>
+          <h2>We Help with Every Type of Senior Care</h2>
+          <p class="section-sub">Every family's situation is different. Our advisors help you understand all your options so you can make the choice that's right for your loved one.</p>
+        </div>
+
+        <div class="care-grid">
+          <article class="care-card fade-in">
+            <div class="care-icon" aria-hidden="true">🏠</div>
+            <h3>Assisted Living</h3>
+            <p>Residential care with daily support for activities, meals, and medication management — while preserving independence.</p>
+            <a href="#contact" class="card-link">Explore options →</a>
+          </article>
+
+          <article class="care-card fade-in">
+            <div class="care-icon" aria-hidden="true">🧠</div>
+            <h3>Memory Care</h3>
+            <p>Specialized environments designed for individuals living with Alzheimer's, dementia, and other memory conditions.</p>
+            <a href="#contact" class="card-link">Explore options →</a>
+          </article>
+
+          <article class="care-card fade-in">
+            <div class="care-icon" aria-hidden="true">🤝</div>
+            <h3>Home Care</h3>
+            <p>Professional caregivers who come to your loved one's home — from a few hours a week to full-time support.</p>
+            <a href="#contact" class="card-link">Explore options →</a>
+          </article>
+
+          <article class="care-card fade-in">
+            <div class="care-icon" aria-hidden="true">🌿</div>
+            <h3>Independent Living</h3>
+            <p>Active senior communities offering maintenance-free living with amenities, activities, and a vibrant social life.</p>
+            <a href="#contact" class="card-link">Explore options →</a>
+          </article>
+
+          <article class="care-card fade-in">
+            <div class="care-icon" aria-hidden="true">🏥</div>
+            <h3>Skilled Nursing</h3>
+            <p>Around-the-clock medical care and rehabilitation services for seniors recovering from illness, surgery, or injury.</p>
+            <a href="#contact" class="card-link">Explore options →</a>
+          </article>
+
+          <article class="care-card fade-in">
+            <div class="care-icon" aria-hidden="true">☀️</div>
+            <h3>Respite Care</h3>
+            <p>Temporary relief for family caregivers — short-term stays that provide rest for you and quality care for your loved one.</p>
+            <a href="#contact" class="card-link">Explore options →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-it-works section-pad bg-warm" id="how-it-works">
+      <div class="container">
+        <div class="section-header fade-in">
+          <p class="eyebrow">Simple & Supportive</p>
+          <h2>How NestWell Works</h2>
+          <p class="section-sub">We take the overwhelming work off your plate. Here's how we guide your family from confusion to confidence — for free.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step fade-in">
+            <div class="step-number" aria-hidden="true">1</div>
+            <div class="step-content">
+              <h3>Tell Us What You Need</h3>
+              <p>Share your loved one's care needs, location, preferences, and budget in a brief conversation with a dedicated advisor. No obligation, no pressure.</p>
+            </div>
+          </div>
+
+          <div class="step-connector" aria-hidden="true"></div>
+
+          <div class="step fade-in">
+            <div class="step-number" aria-hidden="true">2</div>
+            <div class="step-content">
+              <h3>Receive Personalized Matches</h3>
+              <p>Your advisor hand-picks options from our network of 10,000+ vetted communities and care providers — tailored specifically to your family's situation.</p>
+            </div>
+          </div>
+
+          <div class="step-connector" aria-hidden="true"></div>
+
+          <div class="step fade-in">
+            <div class="step-number" aria-hidden="true">3</div>
+            <div class="step-content">
+              <h3>Tour & Choose with Confidence</h3>
+              <p>We schedule tours, answer questions, and stay by your side through the entire process — so you can make the best decision for your family.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hiw-cta fade-in">
+          <a href="#contact" class="btn btn-primary">Start Your Free Search</a>
+          <p class="hiw-note">No cost. No commitment. Just support.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHY US ===== -->
+    <section class="why-us section-pad" id="why-us">
+      <div class="container">
+        <div class="why-us-inner">
+          <div class="why-us-text fade-in">
+            <p class="eyebrow">Why Families Choose NestWell</p>
+            <h2>Expert Guidance at the Hardest Moments</h2>
+            <p>Finding senior care for a parent or loved one is one of life's most emotionally complex experiences. NestWell advisors are trained professionals who've helped thousands of families just like yours — and they truly care about getting it right.</p>
+
+            <ul class="benefits-list">
+              <li>
+                <span class="benefit-icon" aria-hidden="true">✦</span>
+                <div>
+                  <strong>Always Free for Families</strong>
+                  <p>Our service is 100% free. We're compensated by our partner communities only if you choose to move in — never a fee charged to you.</p>
+                </div>
+              </li>
+              <li>
+                <span class="benefit-icon" aria-hidden="true">✦</span>
+                <div>
+                  <strong>Unbiased, Objective Advice</strong>
+                  <p>We don't push any single community. We match you to the best fit based on your needs — even if it means recommending a non-partner option.</p>
+                </div>
+              </li>
+              <li>
+                <span class="benefit-icon" aria-hidden="true">✦</span>
+                <div>
+                  <strong>Vetted & Trusted Network</strong>
+                  <p>Every community in our network passes rigorous quality standards, licensing checks, and ongoing performance reviews.</p>
+                </div>
+              </li>
+              <li>
+                <span class="benefit-icon" aria-hidden="true">✦</span>
+                <div>
+                  <strong>Support Every Step</strong>
+                  <p>From first call to moving day, your advisor is available to answer questions, coordinate logistics, and provide emotional support.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="why-us-visual fade-in" aria-hidden="true">
+            <div class="visual-card primary-card">
+              <div class="visual-avatar">👩‍⚕️</div>
+              <p class="visual-name">Sarah M.</p>
+              <p class="visual-role">Senior Care Advisor</p>
+              <p class="visual-stat">"I've helped over 400 families find the right fit."</p>
+            </div>
+            <div class="visual-card accent-card">
+              <div class="visual-emoji">💬</div>
+              <p>"Within two days, Sarah had three options perfectly matched to my mom's needs."</p>
+              <p class="visual-attrib">— Maria T., Daughter &amp; Caregiver</p>
+            </div>
+            <div class="trust-badge">
+              <span>🏅</span>
+              <strong>Best Senior Care Advisory</strong>
+              <span>2023 &amp; 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials section-pad bg-warm" id="testimonials">
+      <div class="container">
+        <div class="section-header fade-in">
+          <p class="eyebrow">Real Families, Real Stories</p>
+          <h2>What Families Are Saying</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card fade-in">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"I was completely overwhelmed trying to find memory care for my father. NestWell's advisor called within an hour and walked me through everything. We found the perfect place in less than a week."</p>
+            <footer>
+              <div class="testimonial-avatar" aria-hidden="true">🧑</div>
+              <div>
+                <cite>James R.</cite>
+                <span>Son, San Diego CA</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card fade-in">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"My siblings and I were all in different cities and completely disagreed on what to do for Mom. Our NestWell advisor helped us all get on the same page and guided us to a beautiful assisted living community."</p>
+            <footer>
+              <div class="testimonial-avatar" aria-hidden="true">👩</div>
+              <div>
+                <cite>Linda K.</cite>
+                <span>Daughter, Chicago IL</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card fade-in">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"I didn't even know respite care was an option until NestWell explained it. My wife and I were burning out as caregivers. That two-week respite gave us the break we desperately needed. Life-changing service."</p>
+            <footer>
+              <div class="testimonial-avatar" aria-hidden="true">🧓</div>
+              <div>
+                <cite>Robert &amp; Helen W.</cite>
+                <span>Spouse Caregivers, Austin TX</span>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RESOURCES ===== -->
+    <section class="resources section-pad" id="resources">
+      <div class="container">
+        <div class="section-header fade-in">
+          <p class="eyebrow">Knowledge Center</p>
+          <h2>Resources to Help Your Family Decide</h2>
+          <p class="section-sub">Our advisors and experts share practical guidance to help you understand senior care options, costs, and how to have the hard conversations.</p>
+        </div>
+
+        <div class="resources-grid">
+          <article class="resource-card fade-in">
+            <div class="resource-img" aria-hidden="true">
+              <div class="resource-img-placeholder" style="background: linear-gradient(135deg, #e8f4f8, #b8dde8);">📋</div>
+            </div>
+            <div class="resource-body">
+              <span class="resource-tag">Planning Guide</span>
+              <h3>The Family Caregiver's Complete Checklist</h3>
+              <p>A step-by-step guide to evaluating senior care communities — what to look for, what to ask, and red flags to avoid.</p>
+              <a href="#" class="resource-link">Read the guide →</a>
+            </div>
+          </article>
+
+          <article class="resource-card fade-in">
+            <div class="resource-img" aria-hidden="true">
+              <div class="resource-img-placeholder" style="background: linear-gradient(135deg, #f0ebe8, #e0c9bc);">💰</div>
+            </div>
+            <div class="resource-body">
+              <span class="resource-tag">Financial Guide</span>
+              <h3>Understanding the Cost of Senior Care in 2024</h3>
+              <p>Assisted living, memory care, home care — we break down the real costs and how to pay for them, including Medicaid and VA benefits.</p>
+              <a href="#" class="resource-link">Read the guide →</a>
+            </div>
+          </article>
+
+          <article class="resource-card fade-in">
+            <div class="resource-img" aria-hidden="true">
+              <div class="resource-img-placeholder" style="background: linear-gradient(135deg, #eaf0e8, #bcd8b7);">🧠</div>
+            </div>
+            <div class="resource-body">
+              <span class="resource-tag">Memory Care</span>
+              <h3>10 Signs It May Be Time for Memory Care</h3>
+              <p>Recognizing the signs of advancing dementia can help families act sooner — reducing safety risks and caregiver stress.</p>
+              <a href="#" class="resource-link">Read the article →</a>
+            </div>
+          </article>
+
+          <article class="resource-card fade-in">
+            <div class="resource-img" aria-hidden="true">
+              <div class="resource-img-placeholder" style="background: linear-gradient(135deg, #ede8f0, #c9b8e0);">💬</div>
+            </div>
+            <div class="resource-body">
+              <span class="resource-tag">Family Guide</span>
+              <h3>How to Talk to a Parent About Moving to Senior Care</h3>
+              <p>These conversations are rarely easy. Our advisors share proven approaches that help families navigate this transition with love and respect.</p>
+              <a href="#" class="resource-link">Read the guide →</a>
+            </div>
+          </article>
+
+          <article class="resource-card fade-in">
+            <div class="resource-img" aria-hidden="true">
+              <div class="resource-img-placeholder" style="background: linear-gradient(135deg, #f8f4e0, #e8d88a);">🏡</div>
+            </div>
+            <div class="resource-body">
+              <span class="resource-tag">Home Care</span>
+              <h3>Home Care vs. Assisted Living: Which Is Right?</h3>
+              <p>We compare the two most popular senior care paths side by side — costs, care levels, social factors, and long-term considerations.</p>
+              <a href="#" class="resource-link">Read the comparison →</a>
+            </div>
+          </article>
+
+          <article class="resource-card fade-in">
+            <div class="resource-img" aria-hidden="true">
+              <div class="resource-img-placeholder" style="background: linear-gradient(135deg, #f0e8ea, #e0b8be);">❤️</div>
+            </div>
+            <div class="resource-body">
+              <span class="resource-tag">Caregiver Wellness</span>
+              <h3>Preventing Caregiver Burnout: A Practical Guide</h3>
+              <p>Millions of family caregivers are at risk of burnout. Learn the warning signs and practical strategies for protecting your own well-being.</p>
+              <a href="#" class="resource-link">Read the article →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="resources-cta fade-in">
+          <a href="#" class="btn btn-outline">View All Resources</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT / CONSULTATION FORM ===== -->
+    <section class="contact section-pad bg-brand" id="contact">
+      <div class="container contact-inner">
+        <div class="contact-copy fade-in">
+          <p class="eyebrow light">Get Started Today</p>
+          <h2>Talk to a NestWell Advisor — Free</h2>
+          <p>Every family deserves expert guidance without the pressure. Fill out this form and a dedicated advisor will call you within one business day — no obligation, no sales pitch.</p>
+
+          <ul class="contact-trust">
+            <li>✓ Free, no-obligation consultation</li>
+            <li>✓ Speak with a real, local advisor</li>
+            <li>✓ Personalized recommendations in 24 hrs</li>
+            <li>✓ We handle all the research for you</li>
+          </ul>
+
+          <p class="contact-phone">Prefer to call? <a href="tel:+18005551234">1-800-555-1234</a></p>
+        </div>
+
+        <div class="contact-form-wrap fade-in">
+          <form class="contact-form" id="contact-form" novalidate>
+            <h3>Request Your Free Consultation</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">First Name <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="first-name" name="first-name" placeholder="Jane" required autocomplete="given-name" />
+                <span class="error-msg" id="first-name-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="last-name" name="last-name" placeholder="Smith" required autocomplete="family-name" />
+                <span class="error-msg" id="last-name-error"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" placeholder="jane@example.com" required autocomplete="email" />
+              <span class="error-msg" id="email-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="required" aria-hidden="true">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" required autocomplete="tel" />
+              <span class="error-msg" id="phone-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="care-type">Type of Care Needed <span class="required" aria-hidden="true">*</span></label>
+              <select id="care-type" name="care-type" required>
+                <option value="">Select one…</option>
+                <option>Assisted Living</option>
+                <option>Memory Care</option>
+                <option>Home Care</option>
+                <option>Independent Living</option>
+                <option>Skilled Nursing</option>
+                <option>Respite Care</option>
+                <option>Not Sure — Need Guidance</option>
+              </select>
+              <span class="error-msg" id="care-type-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="location">City or ZIP Code</label>
+              <input type="text" id="location" name="location" placeholder="City or ZIP" autocomplete="postal-code" />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Anything you'd like to share?</label>
+              <textarea id="message" name="message" rows="3" placeholder="Tell us a little about your loved one's situation…"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+              <span class="btn-text">Request Free Consultation</span>
+              <span class="btn-loading" aria-hidden="true">Sending…</span>
+            </button>
+
+            <p class="form-disclaimer">By submitting this form, you agree to our <a href="#">Privacy Policy</a>. We never sell your information.</p>
+          </form>
+
+          <div class="form-success" id="form-success" aria-live="polite" hidden>
+            <div class="success-icon" aria-hidden="true">✅</div>
+            <h3>We'll be in touch soon!</h3>
+            <p>A NestWell advisor will contact you within one business day. Thank you for reaching out.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo" aria-label="NestWell Senior Advisors home">
+          <span class="logo-icon">🏡</span>
+          <span class="logo-text">Nest<strong>Well</strong></span>
+        </a>
+        <p>Compassionate senior care guidance for families across America.</p>
+        <div class="social-links" aria-label="Social media links">
+          <a href="#" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter / X">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Care Types</h4>
+          <ul>
+            <li><a href="#care-types">Assisted Living</a></li>
+            <li><a href="#care-types">Memory Care</a></li>
+            <li><a href="#care-types">Home Care</a></li>
+            <li><a href="#care-types">Independent Living</a></li>
+            <li><a href="#care-types">Skilled Nursing</a></li>
+            <li><a href="#care-types">Respite Care</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#resources">Planning Guides</a></li>
+            <li><a href="#resources">Cost &amp; Financing</a></li>
+            <li><a href="#resources">Memory Care</a></li>
+            <li><a href="#resources">Family Conversations</a></li>
+            <li><a href="#resources">Caregiver Wellness</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About NestWell</a></li>
+            <li><a href="#">Our Advisors</a></li>
+            <li><a href="#">Partner Communities</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#contact">Free Consultation</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2024 NestWell Senior Advisors. All rights reserved. | nestwell.care</p>
+        <p class="footer-tagline">Helping families find care with confidence, compassion, and clarity.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
