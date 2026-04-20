@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NestWell SaaS Blueprint — Monetization & Lead Generation Strategy</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+/* ── Tokens ──────────────────────────────────────────────── */
+:root {
+  --green:        #2D6A4F;
+  --green-dark:   #1B4332;
+  --green-light:  #52B788;
+  --green-glow:   rgba(82,183,136,.18);
+  --terra:        #D4855A;
+  --terra-light:  #F4A574;
+  --terra-glow:   rgba(212,133,90,.18);
+  --gold:         #F4C842;
+  --bg:           #0E1612;
+  --bg2:          #131E17;
+  --surface:      rgba(255,255,255,.05);
+  --surface2:     rgba(255,255,255,.08);
+  --border:       rgba(255,255,255,.1);
+  --text:         #F0F4F1;
+  --muted:        rgba(240,244,241,.55);
+  --font-head:    'Georgia', serif;
+  --font-body:    'Inter', -apple-system, sans-serif;
+  --r:            14px;
+  --r-lg:         20px;
+}
+
+/* ── Reset ───────────────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; height:100%; overflow:hidden; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Layout ──────────────────────────────────────────────── */
+.deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+@media (min-width: 769px) {
+  .deck {
+    max-width: calc(100vh * 16 / 9);
+    max-height: calc(100vw * 9 / 16);
+    margin: auto;
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 52px 64px 72px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .45s ease;
+  overflow: hidden;
+  background: var(--bg);
+}
+.slide.active { opacity:1; visibility:visible; }
+
+/* Grain texture overlay */
+.slide::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+}
+.slide > * { position:relative; z-index:1; }
+
+/* ── Nav ─────────────────────────────────────────────────── */
+.progress {
+  position: fixed;
+  top:0; left:0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green-light), var(--terra));
+  transition: width .35s ease;
+  z-index: 1000;
+}
+.nav {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  z-index: 1000;
+  background: rgba(14,22,18,.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 10px 20px;
+}
+.nav-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background .2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-btn:hover { background: var(--green); border-color: var(--green-light); }
+.counter { font-size: 13px; color: var(--muted); min-width: 48px; text-align: center; }
+.slide-label {
+  position: fixed;
+  top: 18px; right: 24px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  z-index: 1000;
+}
+
+/* ── Typography ──────────────────────────────────────────── */
+.eyebrow {
+  font-size: clamp(10px, 1.2vw, 13px);
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--green-light);
+  margin-bottom: 14px;
+}
+.eyebrow.terra { color: var(--terra-light); }
+
+h1 {
+  font-family: var(--font-head);
+  font-size: clamp(36px, 6.5vw, 80px);
+  line-height: 1.08;
+  font-weight: 700;
+}
+h2 {
+  font-family: var(--font-head);
+  font-size: clamp(26px, 4vw, 52px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+h3 {
+  font-size: clamp(15px, 2vw, 22px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+p, li {
+  font-size: clamp(13px, 1.6vw, 18px);
+  line-height: 1.65;
+  color: var(--muted);
+}
+strong { color: var(--text); font-weight: 600; }
+
+.grad-green {
+  background: linear-gradient(135deg, var(--green-light), #B7E4C7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.grad-terra {
+  background: linear-gradient(135deg, var(--terra), var(--terra-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.grad-gold {
+  background: linear-gradient(135deg, var(--gold), #FDE68A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Components ──────────────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(10px, 1.1vw, 13px);
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 50px;
+  background: var(--green-glow);
+  border: 1px solid rgba(82,183,136,.3);
+  color: var(--green-light);
+}
+.tag.terra {
+  background: var(--terra-glow);
+  border-color: rgba(212,133,90,.3);
+  color: var(--terra-light);
+}
+.tag.gold {
+  background: rgba(244,200,66,.12);
+  border-color: rgba(244,200,66,.3);
+  color: var(--gold);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: clamp(16px,2.2vw,28px);
+  transition: border-color .25s;
+}
+.card:hover { border-color: var(--green-light); }
+.card.terra:hover { border-color: var(--terra); }
+
+.divider {
+  width: 56px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green-light), var(--terra));
+  border-radius: 3px;
+  margin: 18px auto;
+}
+.divider.left { margin-left: 0; }
+
+/* Grid layouts */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px,2vw,28px); width:100%; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(12px,1.8vw,24px); width:100%; }
+.g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: clamp(10px,1.5vw,20px); width:100%; }
+.col { display:flex; flex-direction:column; gap:10px; }
+
+/* Number highlight */
+.big-num {
+  font-family: var(--font-head);
+  font-size: clamp(28px, 4.5vw, 58px);
+  font-weight: 700;
+  line-height: 1;
+}
+.big-num sup { font-size: 50%; vertical-align: top; padding-top: .2em; }
+
+/* Timeline bar */
+.timeline { width:100%; display:flex; flex-direction:column; gap:12px; }
+.tl-item {
+  display:grid;
+  grid-template-columns: 110px 1fr;
+  gap:16px;
+  align-items:center;
+}
+.tl-phase {
+  font-size:clamp(10px,1.1vw,12px);
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--green-light);
+}
+.tl-bar-wrap {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.tl-bar {
+  height: 32px;
+  border-radius: 8px;
+  display:flex;
+  align-items:center;
+  padding: 0 12px;
+  font-size:clamp(10px,1.1vw,13px);
+  font-weight:600;
+  color:#fff;
+  white-space:nowrap;
+  overflow:hidden;
+}
+
+/* Feature pill */
+.pill-list { display:flex; flex-wrap:wrap; gap:8px; }
+.pill {
+  font-size:clamp(10px,1.1vw,13px);
+  font-weight:600;
+  padding:6px 14px;
+  border-radius:50px;
+  border:1px solid var(--border);
+  color:var(--muted);
+  background:var(--surface);
+}
+
+/* Accent lines */
+.h-line {
+  width:100%;
+  height:1px;
+  background:var(--border);
+  margin: 10px 0;
+}
+
+/* Chart container */
+.chart-wrap {
+  position:relative;
+  width:100%;
+  height: clamp(160px, 28vh, 280px);
+}
+
+/* ════════════════════════════════════════════════════════════
+   SLIDE-SPECIFIC STYLES
+   ════════════════════════════════════════════════════════════ */
+
+/* S1 — Cover */
+.s1-bg {
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 50%, rgba(45,106,79,.35) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 90% 20%, rgba(212,133,90,.18) 0%, transparent 55%),
+    var(--bg);
+}
+.s1-ring {
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(82,183,136,.12);
+}
+.s1-content { text-align:center; max-width:820px; }
+.s1-logo { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-head); font-size:clamp(16px,2vw,22px); margin-bottom:32px; }
+.s1-logo-dot { width:10px;height:10px;border-radius:50%;background:var(--green-light); }
+
+/* S2 — Market */
+.market-stat { text-align:center; }
+.market-stat .label { font-size:clamp(11px,1.2vw,13px); color:var(--muted); margin-top:6px; }
+
+/* S3 — Monetization Phase 1 */
+.revenue-stream {
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:clamp(12px,1.5vw,20px);
+  border-radius:var(--r);
+  border-left:3px solid var(--green-light);
+  background:var(--surface);
+}
+.revenue-stream.terra { border-left-color:var(--terra); }
+.revenue-stream.gold  { border-left-color:var(--gold);  }
+.rs-icon { font-size:clamp(18px,2.5vw,28px); flex-shrink:0; margin-top:2px; }
+.rs-label { font-size:clamp(10px,1.1vw,12px); font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green-light); margin-bottom:4px; }
+.rs-label.terra { color:var(--terra-light); }
+.rs-label.gold  { color:var(--gold); }
+
+/* S5 — Pricing */
+.pricing-card {
+  border-radius:var(--r-lg);
+  padding:clamp(20px,2.5vw,32px);
+  border:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  position:relative;
+  overflow:hidden;
+}
+.pricing-card.featured {
+  border-color:var(--green-light);
+  background: linear-gradient(145deg, rgba(45,106,79,.25), rgba(27,67,50,.15));
+}
+.pricing-card.featured::after {
+  content:'MOST POPULAR';
+  position:absolute;
+  top:14px; right:-24px;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.15em;
+  color:#fff;
+  background:var(--green);
+  padding:4px 36px;
+  transform:rotate(40deg);
+}
+.price-amt { font-family:var(--font-head); font-size:clamp(22px,3.5vw,44px); font-weight:700; line-height:1; }
+.price-per { font-size:clamp(10px,1.1vw,13px); color:var(--muted); }
+.feat-list { list-style:none; display:flex; flex-direction:column; gap:6px; }
+.feat-list li { font-size:clamp(11px,1.2vw,14px); color:var(--muted); padding-left:18px; position:relative; }
+.feat-list li::before { content:'✓'; position:absolute; left:0; color:var(--green-light); font-weight:700; }
+
+/* S8 — Tech Stack */
+.stack-layer {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:clamp(10px,1.3vw,16px) clamp(14px,2vw,24px);
+  border-radius:var(--r);
+  border:1px solid var(--border);
+  background:var(--surface);
+}
+.stack-layer-label {
+  font-size:clamp(9px,1vw,11px);
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  width:80px;
+  flex-shrink:0;
+  color:var(--muted);
+}
+.stack-pills { display:flex; gap:6px; flex-wrap:wrap; }
+.sp {
+  font-size:clamp(10px,1.1vw,13px);
+  font-weight:600;
+  padding:4px 12px;
+  border-radius:50px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--text);
+}
+.sp.green { background:rgba(45,106,79,.3); border-color:rgba(82,183,136,.4); color:var(--green-light); }
+.sp.terra { background:rgba(212,133,90,.2); border-color:rgba(244,165,116,.4); color:var(--terra-light); }
+.sp.gold  { background:rgba(244,200,66,.12); border-color:rgba(244,200,66,.35); color:var(--gold); }
+
+/* S9 — GTM */
+.gtm-phase {
+  border-radius:var(--r);
+  padding:clamp(14px,1.8vw,22px);
+  border:1px solid var(--border);
+  background:var(--surface);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.gtm-phase-num {
+  font-family:var(--font-head);
+  font-size:clamp(28px,4vw,48px);
+  font-weight:700;
+  line-height:1;
+  opacity:.2;
+}
+.gtm-phase-title { font-size:clamp(13px,1.6vw,18px); font-weight:700; color:var(--text); }
+
+@media (max-width:768px) {
+  .slide { padding:28px 24px 70px; }
+  .g2,.g3,.g4 { grid-template-columns:1fr; }
+  h1 { font-size:clamp(28px,7vw,44px); }
+  h2 { font-size:clamp(22px,5.5vw,36px); }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="prog"></div>
+<div class="slide-label" id="slide-label">1 / 12</div>
+
+<div class="deck">
+
+<!-- ══════════════════════════════════════════════════════════
+     S1 — COVER
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide active" id="s1">
+  <div class="s1-bg"></div>
+  <!-- Decorative rings -->
+  <div class="s1-ring" style="width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="s1-ring" style="width:520px;height:520px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.6;"></div>
+
+  <div class="s1-content" style="position:relative;z-index:2;">
+    <div class="s1-logo">
+      <div class="s1-logo-dot"></div>
+      <span style="color:var(--text);">Nest<strong style="color:var(--green-light);">Well</strong></span>
+    </div>
+    <div class="tag" style="margin:0 auto 24px;">Confidential — Internal Strategy Document</div>
+    <h1 style="margin-bottom:20px;">
+      <span class="grad-green">SaaS Lead Generation</span><br/>
+      <span style="color:var(--text);">Blueprint &amp; Monetization Strategy</span>
+    </h1>
+    <div class="divider"></div>
+    <p style="max-width:580px;margin:0 auto;font-size:clamp(14px,1.8vw,20px);color:var(--muted);">
+      How NestWell.care becomes a <strong>$2M+ ARR platform</strong> connecting senior facilities with high-intent family leads — at scale.
+    </p>
+    <div style="margin-top:32px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <div class="tag">nestwell.care</div>
+      <div class="tag terra">SaaS · Lead Gen · AdvisoryTech</div>
+      <div class="tag gold">2024 – 2026 Roadmap</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     S2 — MARKET OPPORTUNITY
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s2">
+  <div style="width:100%;max-width:1000px;">
+    <div class="eyebrow">The Opportunity</div>
+    <h2 style="margin-bottom:8px;">A <span class="grad-green">$100 Billion</span> Industry<br/>With a Broken Discovery Problem</h2>
+    <div class="divider left"></div>
+    <p style="max-width:640px;margin-bottom:32px;">10,000 Americans turn 65 every day. Families spend weeks — even months — researching senior care in a fragmented, stressful process. NestWell captures this intent at the top of the funnel and monetizes it.</p>
+
+    <div class="g4" style="margin-bottom:28px;">
+      <div class="card market-stat">
+        <div class="big-num grad-green"><sup>$</sup>100B<sup>+</sup></div>
+        <div class="label">U.S. Senior Care Market (2024)</div>
+      </div>
+      <div class="card market-stat">
+        <div class="big-num grad-terra">10K</div>
+        <div class="label">Americans turning 65 daily</div>
+      </div>
+      <div class="card market-stat">
+        <div class="big-num grad-green">77M</div>
+        <div class="label">Baby Boomers entering senior age</div>
+      </div>
+      <div class="card market-stat">
+        <div class="big-num grad-terra"><sup>$</sup>4–8K</div>
+        <div class="label">Avg. monthly cost per resident</div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:8px;">The Problem for Families</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+          <li class="feat-list" style="color:var(--muted);font-size:clamp(12px,1.4vw,16px);">❌ Fragmented information across 100s of sites</li>
+          <li style="color:var(--muted);font-size:clamp(12px,1.4vw,16px);">❌ No single trusted advisor during crisis moments</li>
+          <li style="color:var(--muted);font-size:clamp(12px,1.4vw,16px);">❌ Opaque pricing with no apples-to-apples comparison</li>
+          <li style="color:var(--muted);font-size:clamp(12px,1.4vw,16px);">❌ 73% of decisions made under emotional duress</li>
+        </ul>
+      </div>
+      <div class="card terra">
+        <div class="eyebrow terra" style="margin-bottom:8px;">The Problem for Facilities</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+          <li style="color:var(--muted);font-size:clamp(12px,1.4vw,16px);">❌ High CAC — $3,000–$8,000 per new resident</li>
+          <li style="color:var(--muted);font-size:clamp(12px,1.4vw,16px);">❌ Leads from Google Ads are unqualified &amp; expensive</li>
+          <li style="color:var(--muted);font-size:clamp(12px,1.4vw,16px);">❌ Occupancy pressure — empty beds = lost revenue</li>
+          <li style="color:var(--muted);font-size:clamp(12px,1.4vw,16px);">❌ No real-time pipeline visibility or lead tracking</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     S3 — MONETIZATION PHASE 1 (Website)
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s3">
+  <div style="width:100%;max-width:1000px;">
+    <div class="eyebrow">Phase 1 — Website Monetization</div>
+    <h2 style="margin-bottom:8px;">Six Revenue Streams<br/><span class="grad-green">Starting Now</span></h2>
+    <div class="divider left"></div>
+    <p style="margin-bottom:28px;max-width:620px;">Before building SaaS, NestWell.care itself generates revenue through five proven models. These fund Phase 2 development with zero outside capital.</p>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="revenue-stream">
+        <div class="rs-icon">🏠</div>
+        <div>
+          <div class="rs-label">Revenue Stream 1 — Referral Fees (Core)</div>
+          <strong>Community Placement Referral Fees</strong>
+          <p>Charge senior living communities a referral fee when NestWell matches a family and the resident moves in. <strong>Industry standard: $1,500–$6,000 per placement.</strong> 50 placements/yr = $150K–$300K.</p>
+        </div>
+      </div>
+      <div class="revenue-stream terra">
+        <div class="rs-icon">⭐</div>
+        <div>
+          <div class="rs-label terra">Revenue Stream 2 — Featured Listings</div>
+          <strong>Sponsored / Premium Community Profiles</strong>
+          <p>Facilities pay <strong>$299–$799/mo</strong> for enhanced profile placement, priority ranking in search results, and a verified badge. Target: 30 facilities = $9K–$24K MRR.</p>
+        </div>
+      </div>
+      <div class="revenue-stream gold">
+        <div class="rs-icon">📣</div>
+        <div>
+          <div class="rs-label gold">Revenue Stream 3 — Affiliate Marketing</div>
+          <strong>Senior Services Affiliate Revenue</strong>
+          <p>Partner with Medicare supplement insurers, estate attorneys, elder law firms, home health equipment companies. <strong>$50–$500 per referred lead/sale.</strong> Plug into content pages.</p>
+        </div>
+      </div>
+      <div class="revenue-stream">
+        <div class="rs-icon">📰</div>
+        <div>
+          <div class="rs-label">Revenue Stream 4 — Sponsored Content</div>
+          <strong>Branded Articles &amp; Newsletter Sponsorship</strong>
+          <p>Sell sponsored placements in the Resource Center and a weekly family newsletter. <strong>$500–$2,500 per article.</strong> Compounds as SEO drives organic traffic.</p>
+        </div>
+      </div>
+      <div class="revenue-stream terra">
+        <div class="rs-icon">🤝</div>
+        <div>
+          <div class="rs-label terra">Revenue Stream 5 — Lead Sale (Overflow)</div>
+          <strong>Sell Unmatched Leads to Partner Networks</strong>
+          <p>Leads NestWell advisors can't personally serve are sold to vetted care networks at <strong>$25–$150 per lead.</strong> Immediate cash flow with zero service overhead.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     S4 — SAAS PRODUCT VISION
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s4">
+  <div style="width:100%;max-width:1000px;text-align:center;">
+    <div class="eyebrow">Phase 2 — The SaaS Platform</div>
+    <h2 style="margin-bottom:12px;"><span class="grad-terra">NestWell Pro</span> — The Lead Operating<br/>System for Senior Care Facilities</h2>
+    <div class="divider"></div>
+    <p style="max-width:680px;margin:0 auto 32px;">A B2B SaaS platform that gives senior living facilities a complete pipeline of pre-qualified family leads, an advisor CRM, analytics dashboard, and reputation tools — under one login.</p>
+
+    <div class="g3" style="margin-bottom:24px;">
+      <div class="card" style="text-align:left;gap:10px;display:flex;flex-direction:column;">
+        <div style="font-size:2rem;">🎯</div>
+        <h3>Lead Pipeline</h3>
+        <p>Real-time, pre-qualified leads from NestWell's website visitor funnel — filtered by care type, geography, timeline, and budget.</p>
+      </div>
+      <div class="card featured" style="text-align:left;gap:10px;display:flex;flex-direction:column;">
+        <div style="font-size:2rem;">📊</div>
+        <h3>Advisor CRM</h3>
+        <p>Track every family inquiry, tour booking, and follow-up in one place. Automate nurture sequences. Reduce follow-up time by 60%.</p>
+      </div>
+      <div class="card" style="text-align:left;gap:10px;display:flex;flex-direction:column;">
+        <div style="font-size:2rem;">📈</div>
+        <h3>Occupancy Analytics</h3>
+        <p>Real-time dashboard showing occupancy rate, lead velocity, close rate, and CAC — benchmarked against regional averages.</p>
+      </div>
+    </div>
+
+    <div class="g4">
+      <div class="card" style="text-align:center;padding:18px 12px;">
+        <div style="font-size:1.8rem;margin-bottom:8px;">🌟</div>
+        <h3 style="font-size:clamp(12px,1.4vw,16px);">Reputation Manager</h3>
+        <p style="font-size:clamp(10px,1.1vw,13px);">Review aggregation, response tools, and public profile scoring</p>
+      </div>
+      <div class="card" style="text-align:center;padding:18px 12px;">
+        <div style="font-size:1.8rem;margin-bottom:8px;">📅</div>
+        <h3 style="font-size:clamp(12px,1.4vw,16px);">Tour Scheduler</h3>
+        <p style="font-size:clamp(10px,1.1vw,13px);">Automated booking calendar synced with staff availability</p>
+      </div>
+      <div class="card" style="text-align:center;padding:18px 12px;">
+        <div style="font-size:1.8rem;margin-bottom:8px;">🤖</div>
+        <h3 style="font-size:clamp(12px,1.4vw,16px);">AI Lead Scoring</h3>
+        <p style="font-size:clamp(10px,1.1vw,13px);">Predict move-in likelihood and prioritize high-value families</p>
+      </div>
+      <div class="card" style="text-align:center;padding:18px 12px;">
+        <div style="font-size:1.8rem;margin-bottom:8px;">📱</div>
+        <h3 style="font-size:clamp(12px,1.4vw,16px);">Mobile App</h3>
+        <p style="font-size:clamp(10px,1.1vw,13px);">Advisors manage leads and book tours on the go</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     S5 — PRICING TIERS
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s5">
+  <div style="width:100%;max-width:1000px;">
+    <div class="eyebrow" style="text-align:center;">SaaS Revenue Model</div>
+    <h2 style="text-align:center;margin-bottom:8px;">Three Tiers. <span class="grad-green">Predictable MRR.</span></h2>
+    <div class="divider"></div>
+    <p style="text-align:center;max-width:600px;margin:0 auto 28px;">A freemium-to-premium funnel gets facilities in the door. Upsells and usage-based fees drive expansion revenue without increasing CAC.</p>
+
+    <div class="g3">
+      <!-- Starter -->
+      <div class="pricing-card">
+        <div>
+          <div class="tag" style="margin-bottom:10px;">Starter</div>
+          <div class="price-amt" style="color:var(--text);">$0</div>
+          <div class="price-per">/ month — always free</div>
+        </div>
+        <div class="h-line"></div>
+        <ul class="feat-list">
+          <li>Basic community profile listing</li>
+          <li>Up to 3 leads / month</li>
+          <li>NestWell directory placement</li>
+          <li>Family inquiry form</li>
+          <li>Review widget (read-only)</li>
+        </ul>
+        <div style="margin-top:8px;font-size:clamp(11px,1.2vw,13px);color:var(--muted);font-style:italic;">
+          Purpose: acquire facilities into the ecosystem. Upsell 30% within 90 days.
+        </div>
+      </div>
+
+      <!-- Growth — Featured -->
+      <div class="pricing-card featured">
+        <div>
+          <div class="tag" style="margin-bottom:10px;">Growth</div>
+          <div class="price-amt grad-green">$399</div>
+          <div class="price-per">/ month per location</div>
+        </div>
+        <div class="h-line"></div>
+        <ul class="feat-list">
+          <li>Unlimited qualified leads</li>
+          <li>Full CRM + family pipeline</li>
+          <li>Automated nurture sequences</li>
+          <li>Tour scheduler + calendar sync</li>
+          <li>Occupancy analytics dashboard</li>
+          <li>Priority profile placement</li>
+          <li>Reputation manager</li>
+          <li>Onboarding support</li>
+        </ul>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="pricing-card" style="border-color:rgba(212,133,90,.35);">
+        <div>
+          <div class="tag terra" style="margin-bottom:10px;">Enterprise</div>
+          <div class="price-amt grad-terra">$999<sup style="font-size:50%;color:var(--muted);">+</sup></div>
+          <div class="price-per">/ month per location</div>
+        </div>
+        <div class="h-line"></div>
+        <ul class="feat-list">
+          <li>Everything in Growth</li>
+          <li>AI lead scoring &amp; prioritization</li>
+          <li>Multi-location management</li>
+          <li>White-label family portal</li>
+          <li>Dedicated account manager</li>
+          <li>Custom API &amp; EHR integrations</li>
+          <li>Competitive benchmarking</li>
+          <li>SLA &amp; priority support</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+      <div class="card" style="text-align:center;padding:14px;">
+        <div style="font-size:clamp(11px,1.2vw,13px);color:var(--muted);margin-bottom:4px;">Add-on</div>
+        <strong style="font-size:clamp(13px,1.5vw,16px);">$25–$75 / lead</strong>
+        <div style="font-size:clamp(10px,1.1vw,12px);color:var(--muted);">Pay-per-lead overflow (Starter)</div>
+      </div>
+      <div class="card" style="text-align:center;padding:14px;">
+        <div style="font-size:clamp(11px,1.2vw,13px);color:var(--muted);margin-bottom:4px;">Add-on</div>
+        <strong style="font-size:clamp(13px,1.5vw,16px);">$199 / mo</strong>
+        <div style="font-size:clamp(10px,1.1vw,12px);color:var(--muted);">Sponsored email to NestWell families</div>
+      </div>
+      <div class="card" style="text-align:center;padding:14px;">
+        <div style="font-size:clamp(11px,1.2vw,13px);color:var(--muted);margin-bottom:4px;">Add-on</div>
+        <strong style="font-size:clamp(13px,1.5vw,16px);">$500 setup</strong>
+        <div style="font-size:clamp(10px,1.1vw,12px);color:var(--muted);">Custom onboarding &amp; data migration</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     S6 — LEAD FUNNEL ARCHITECTURE
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s6">
+  <div style="width:100%;max-width:1000px;">
+    <div class="eyebrow">Lead Funnel Design</div>
+    <h2 style="margin-bottom:8px;">How Leads Flow from <span class="grad-green">Family → Facility</span></h2>
+    <div class="divider left"></div>
+    <p style="margin-bottom:28px;max-width:660px;">Every visitor to NestWell.care enters a segmented nurture funnel. Intent signals are scored, leads are qualified by advisors, then delivered to matched facilities in real time.</p>
+
+    <div style="display:flex;gap:0;align-items:stretch;width:100%;margin-bottom:24px;">
+      <!-- Step bubbles -->
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🔍</div>
+        <strong style="font-size:clamp(11px,1.3vw,14px);">Family Visits NestWell.care</strong>
+        <p style="font-size:clamp(10px,1.1vw,12px);">Organic SEO, Google Ads, social, referral — family searches for care</p>
+      </div>
+      <div style="width:32px;display:flex;align-items:center;justify-content:center;color:var(--green-light);font-size:20px;flex-shrink:0;">→</div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--green-dark);border:2px solid var(--green-light);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">📝</div>
+        <strong style="font-size:clamp(11px,1.3vw,14px);">Lead Captured</strong>
+        <p style="font-size:clamp(10px,1.1vw,12px);">Hero search, consultation form, resource download, or chatbot</p>
+      </div>
+      <div style="width:32px;display:flex;align-items:center;justify-content:center;color:var(--green-light);font-size:20px;flex-shrink:0;">→</div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🤖</div>
+        <strong style="font-size:clamp(11px,1.3vw,14px);">AI Scoring</strong>
+        <p style="font-size:clamp(10px,1.1vw,12px);">Timeline, budget, care type, location scored for intent &amp; fit</p>
+      </div>
+      <div style="width:32px;display:flex;align-items:center;justify-content:center;color:var(--green-light);font-size:20px;flex-shrink:0;">→</div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
+        <div style="width:52px;height:52px;border-radius:50%;background:var(--green-dark);border:2px solid var(--terra);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">👩‍💼</div>
+        <strong style="font-size:clamp(11px,1.3vw,14px);">Advisor Qualifies</strong>
+        <p style="font-size:clamp(10px,1.1vw,12px);">Human advisor calls within &lt;1 hour. Confirms needs, budget, timeline</p>
+      </div>
+      <div style="width:32px;display:flex;align-items:center;justify-content:center;color:var(--terra-light);font-size:20px;flex-shrink:0;">→</div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(212,133,90,.3);border:2px solid var(--terra);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🏠</div>
+        <strong style="font-size:clamp(11px,1.3vw,14px);">Facility Receives Lead</strong>
+        <p style="font-size:clamp(10px,1.1vw,12px);">Real-time push to facility CRM with full family profile &amp; notes</p>
+      </div>
+      <div style="width:32px;display:flex;align-items:center;justify-content:center;color:var(--terra-light);font-size:20px;flex-shrink:0;">→</div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(244,200,66,.2);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">✅</div>
+        <strong style="font-size:clamp(11px,1.3vw,14px);">Move-In</strong>
+        <p style="font-size:clamp(10px,1.1vw,12px);">NestWell collects referral fee. Facility gets long-term resident.</p>
+      </div>
+    </div>
+
+    <div class="g3" style="margin-top:8px;">
+      <div class="card" style="text-align:center;">
+        <div class="big-num grad-green" style="font-size:clamp(24px,3.5vw,40px);">&lt;1 hr</div>
+        <p style="font-size:clamp(11px,1.2vw,14px);margin-top:4px;">Advisor response time target</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="big-num grad-terra" style="font-size:clamp(24px,3.5vw,40px);">3.2×</div>
+        <p style="font-size:clamp(11px,1.2vw,14px);margin-top:4px;">Higher close rate vs. cold leads</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="big-num grad-green" style="font-size:clamp(24px,3.5vw,40px);">92%</div>
+        <p style="font-size:clamp(11px,1.2vw,14px);margin-top:4px;">Families report high satisfaction</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     S7 — SAAS FEATURE ROADMAP
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s7">
+  <div style="width:100%;max-width:1000px;">
+    <div class="eyebrow">Product Feature Set</div>
+    <h2 style="margin-bottom:8px;"><span class="grad-green">NestWell Pro</span> — Full Feature Map</h2>
+    <div class="divider left"></div>
+    <p style="margin-bottom:24px;max-width:640px;">The platform is built in three release modules. MVP ships in 90 days. Full suite by month 12.</p>
+
+    <div class="g3" style="align-items:start;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="tag" style="align-self:flex-start;margin-bottom:4px;">Module 1 — Lead Engine</div>
+        <div class="card" style="padding:16px 18px;">
+          <h3 style="font-size:clamp(13px,1.5vw,17px);margin-bottom:8px;">Real-Time Lead Feed</h3>
+          <p style="font-size:clamp(11px,1.2vw,14px);">Facility dashboard shows incoming leads as they're captured, with full family intake profile attached.</p>
+        </div>
+        <div class="card" style="padding:16px 18px;">
+          <h3 style="font-size:clamp(13px,1.5vw,17px);margin-bottom:8px;">Lead Filtering &amp; Routing</h3>
+          <p style="font-size:clamp(11px,1.2vw,14px);">Match leads by care type, ZIP radius, budget range, and move-in urgency. Route to the right facility automatically.</p>
+        </div>
+        <div class="card" style="padding:16px 18px;">
+          <h3 style="font-size:clamp(13px,1.5vw,17px);margin-bottom:8px;">AI Intent Scoring</h3>
+          <p style="font-size:clamp(11px,1.2vw,14px);">ML model scores each lead 1–100 for move-in probability. Facilities prioritize their outreach accordingly.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="tag terra" style="align-self:flex-start;margin-bottom:4px;">Module 2 — CRM &amp; Automation</div>
+        <div class="card terra" style="padding:16px 18px;">
+          <h3 style="font-size:clamp(13px,1.5vw,17px);margin-bottom:8px;">Advisor Pipeline Board</h3>
+          <p style="font-size:clamp(11px,1.2vw,14px);">Kanban view: New → Contacted → Tour Booked → Decision → Move-In. Drag-and-drop stage management.</p>
+        </div>
+        <div class="card terra" style="padding:16px 18px;">
+          <h3 style="font-size:clamp(13px,1.5vw,17px);margin-bottom:8px;">Automated Nurture Flows</h3>
+          <p style="font-size:clamp(11px,1.2vw,14px);">Pre-built email + SMS sequences triggered by lead stage. Customizable per facility. Reduce no-show rates.</p>
+        </div>
+        <div class="card terra" style="padding:16px 18px;">
+          <h3 style="font-size:clamp(13px,1.5vw,17px);margin-bottom:8px;">Tour &amp; Visit Manager</h3>
+          <p style="font-size:clamp(11px,1.2vw,14px);">Integrated calendar, automated reminders, tour feedback capture, and follow-up task creation.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="tag gold" style="align-self:flex-start;margin-bottom:4px;">Module 3 — Intelligence</div>
+        <div class="card" style="padding:16px 18px;border-color:rgba(244,200,66,.25);">
+          <h3 style="font-size:clamp(13px,1.5vw,17px);margin-bottom:8px;">Occupancy Analytics</h3>
+          <p style="font-size:clamp(11px,1.2vw,14px);">Live bed occupancy, lead-to-resident conversion rate, revenue per bed, and 90-day forecast.</p>
+        </div>
+        <div class="card" style="padding:16px 18px;border-color:rgba(244,200,66,.25);">
+          <h3 style="font-size:clamp(13px,1.5vw,17px);margin-bottom:8px;">Competitive Benchmarking</h3>
+          <p style="font-size:clamp(11px,1.2vw,14px);">Anonymous regional benchmark data: how does your CAC, occupancy, and close rate compare to similar facilities?</p>
+        </div>
+        <div class="card" style="padding:16px 18px;border-color:rgba(244,200,66,.25);">
+          <h3 style="font-size:clamp(13px,1.5vw,17px);margin-bottom:8px;">Reputation Manager</h3>
+          <p style="font-size:clamp(11px,1.2vw,14px);">Aggregate reviews from Google, Caring.com, SeniorAdvisor. One-click response templates. Profile score monitoring.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     S8 — TECH STACK
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s8">
+  <div style="width:100%;max-width:960px;">
+    <div class="eyebrow">Engineering Blueprint</div>
+    <h2 style="margin-bottom:8px;">Tech Stack — <span class="grad-green">Built to Scale</span></h2>
+    <div class="divider left"></div>
+    <p style="margin-bottom:26px;max-width:640px;">A modern, serverless-first architecture on Vercel + Supabase. Fast to ship, cheap to run, infinitely scalable. One engineer can launch MVP in 90 days.</p>
+
+    <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+      <div class="stack-layer">
+        <div class="stack-layer-label">Frontend</div>
+        <div class="stack-pills">
+          <span class="sp green">Next.js 14 (App Router)</span>
+          <span class="sp green">React 18</span>
+          <span class="sp">Tailwind CSS</span>
+          <span class="sp">shadcn/ui</span>
+          <span class="sp">Recharts / Chart.js</span>
+          <span class="sp">Framer Motion</span>
+        </div>
+      </div>
+      <div class="stack-layer">
+        <div class="stack-layer-label">Backend</div>
+        <div class="stack-pills">
+          <span class="sp green">Next.js API Routes</span>
+          <span class="sp green">Vercel Serverless Functions</span>
+          <span class="sp">Vercel Edge Functions</span>
+          <span class="sp">tRPC</span>
+          <span class="sp">Zod validation</span>
+        </div>
+      </div>
+      <div class="stack-layer">
+        <div class="stack-layer-label">Database</div>
+        <div class="stack-pills">
+          <span class="sp terra">Supabase (Postgres)</span>
+          <span class="sp terra">Supabase Auth</span>
+          <span class="sp terra">Supabase Realtime</span>
+          <span class="sp">Upstash Redis (caching)</span>
+          <span class="sp">Vercel Blob (file storage)</span>
+        </div>
+      </div>
+      <div class="stack-layer">
+        <div class="stack-layer-label">AI / ML</div>
+        <div class="stack-pills">
+          <span class="sp gold">Claude API (lead scoring)</span>
+          <span class="sp gold">OpenAI Embeddings</span>
+          <span class="sp">Vercel AI SDK</span>
+          <span class="sp">Langchain (RAG for advisors)</span>
+        </div>
+      </div>
+      <div class="stack-layer">
+        <div class="stack-layer-label">Comms</div>
+        <div class="stack-pills">
+          <span class="sp">Resend (transactional email)</span>
+          <span class="sp">Twilio (SMS)</span>
+          <span class="sp">Knock (in-app notifications)</span>
+          <span class="sp">Cal.com (tour scheduling)</span>
+        </div>
+      </div>
+      <div class="stack-layer">
+        <div class="stack-layer-label">Payments</div>
+        <div class="stack-pills">
+          <span class="sp green">Stripe Billing (subscriptions)</span>
+          <span class="sp green">Stripe Connect (referral payouts)</span>
+          <span class="sp">Stripe Radar (fraud)</span>
+        </div>
+      </div>
+      <div class="stack-layer">
+        <div class="stack-layer-label">DevOps</div>
+        <div class="stack-pills">
+          <span class="sp">Vercel (CI/CD + hosting)</span>
+          <span class="sp">GitHub Actions</span>
+          <span class="sp">Sentry (error monitoring)</span>
+          <span class="sp">PostHog (product analytics)</span>
+          <span class="sp">Playwright (E2E tests)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     S9 — GO-TO-MARKET
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s9">
+  <div style="width:100%;max-width:1000px;">
+    <div class="eyebrow">Go-To-Market Strategy</div>
+    <h2 style="margin-bottom:8px;">Acquire Facilities in <span class="grad-terra">Three Waves</span></h2>
+    <div class="divider left"></div>
+    <p style="margin-bottom:24px;max-width:640px;">Each wave builds the network effect that makes the next wave easier. Facilities join because families are already there; families trust the platform because facilities are vetted.</p>
+
+    <div class="g3" style="margin-bottom:20px;">
+      <div class="gtm-phase">
+        <div class="gtm-phase-num grad-green">01</div>
+        <div class="gtm-phase-title">Direct Outreach (Months 1–3)</div>
+        <p style="font-size:clamp(11px,1.3vw,14px);">Target 200 independent senior living facilities in 5 metros via LinkedIn + cold email. Offer free 90-day trial. Goal: <strong>25 paying customers at $399/mo = $10K MRR.</strong></p>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">
+          <div class="pill-list">
+            <span class="pill">LinkedIn Sales Nav</span>
+            <span class="pill">Cold email sequences</span>
+            <span class="pill">Loom demo videos</span>
+          </div>
+        </div>
+      </div>
+      <div class="gtm-phase" style="border-color:rgba(212,133,90,.25);">
+        <div class="gtm-phase-num grad-terra">02</div>
+        <div class="gtm-phase-title">Channel Partnerships (Months 3–8)</div>
+        <p style="font-size:clamp(11px,1.3vw,14px);">Partner with Senior Living Management Companies (operate 5–50 locations each). One deal = 10+ facility accounts. Target: <strong>10 management groups = 80 locations = $32K MRR.</strong></p>
+        <div style="margin-top:12px;">
+          <div class="pill-list">
+            <span class="pill">Revenue share model</span>
+            <span class="pill">Reseller agreements</span>
+            <span class="pill">Trade show presence</span>
+          </div>
+        </div>
+      </div>
+      <div class="gtm-phase" style="border-color:rgba(244,200,66,.2);">
+        <div class="gtm-phase-num grad-gold">03</div>
+        <div class="gtm-phase-title">Content-Led Inbound (Months 6–12)</div>
+        <p style="font-size:clamp(11px,1.3vw,14px);">SEO + thought leadership targeting facility operators: "how to reduce CAC," "senior care occupancy playbook." Drives demo requests. Goal: <strong>30+ inbound demo requests/month by month 9.</strong></p>
+        <div style="margin-top:12px;">
+          <div class="pill-list">
+            <span class="pill">B2B blog + case studies</span>
+            <span class="pill">Webinars</span>
+            <span class="pill">Industry podcast</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:8px;">Sales Motion</div>
+        <p style="font-size:clamp(11px,1.3vw,15px);">Product-led with a sales-assist layer. Facilities self-activate on Starter (free), then a 15-minute demo closes Growth. Enterprise requires 2–3 touch sales cycle with AE + demo environment.</p>
+      </div>
+      <div class="card terra">
+        <div class="eyebrow terra" style="margin-bottom:8px;">Retention Strategy</div>
+        <p style="font-size:clamp(11px,1.3vw,15px);">Monthly ROI reports showing leads delivered, tours booked, and move-ins attributed. Facilities see clear value → low churn. Target: <strong>&lt;5% monthly churn</strong> via quarterly business reviews.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     S10 — REVENUE PROJECTIONS
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s10">
+  <div style="width:100%;max-width:960px;">
+    <div class="eyebrow" style="text-align:center;">Financial Model</div>
+    <h2 style="text-align:center;margin-bottom:6px;"><span class="grad-green">$2.4M ARR</span> by Month 24</h2>
+    <div class="divider"></div>
+
+    <div class="g4" style="margin-bottom:20px;">
+      <div class="card" style="text-align:center;padding:16px 10px;">
+        <div class="big-num grad-green" style="font-size:clamp(20px,3vw,36px);">$10K</div>
+        <p style="font-size:clamp(10px,1.1vw,13px);margin-top:4px;">Month 3 MRR</p>
+        <p style="font-size:clamp(9px,1vw,12px);color:var(--muted);">25 Growth facilities</p>
+      </div>
+      <div class="card" style="text-align:center;padding:16px 10px;">
+        <div class="big-num grad-terra" style="font-size:clamp(20px,3vw,36px);">$52K</div>
+        <p style="font-size:clamp(10px,1.1vw,13px);margin-top:4px;">Month 9 MRR</p>
+        <p style="font-size:clamp(9px,1vw,12px);color:var(--muted);">SaaS + referral fees</p>
+      </div>
+      <div class="card" style="text-align:center;padding:16px 10px;">
+        <div class="big-num grad-green" style="font-size:clamp(20px,3vw,36px);">$120K</div>
+        <p style="font-size:clamp(10px,1.1vw,13px);margin-top:4px;">Month 15 MRR</p>
+        <p style="font-size:clamp(9px,1vw,12px);color:var(--muted);">200+ facilities onboard</p>
+      </div>
+      <div class="card" style="text-align:center;padding:16px 10px;border-color:rgba(244,200,66,.3);">
+        <div class="big-num grad-gold" style="font-size:clamp(20px,3vw,36px);">$200K</div>
+        <p style="font-size:clamp(10px,1.1vw,13px);margin-top:4px;">Month 24 MRR</p>
+        <p style="font-size:clamp(9px,1vw,12px);color:var(--muted);">$2.4M ARR run rate</p>
+      </div>
+    </div>
+
+    <div class="chart-wrap" style="height:clamp(180px,26vh,260px);">
+      <canvas id="revenueChart"></canvas>
+    </div>
+
+    <div class="g3" style="margin-top:16px;">
+      <div style="text-align:center;">
+        <strong style="font-size:clamp(12px,1.4vw,16px);">Primary: SaaS Subscriptions</strong>
+        <p style="font-size:clamp(10px,1.1vw,13px);">55% of revenue at scale</p>
+      </div>
+      <div style="text-align:center;">
+        <strong style="font-size:clamp(12px,1.4vw,16px);">Secondary: Referral Fees</strong>
+        <p style="font-size:clamp(10px,1.1vw,13px);">35% of revenue — high margin</p>
+      </div>
+      <div style="text-align:center;">
+        <strong style="font-size:clamp(12px,1.4vw,16px);">Tertiary: Ads + Affiliate</strong>
+        <p style="font-size:clamp(10px,1.1vw,13px);">10% — passive revenue layer</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     S11 — ROADMAP
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s11">
+  <div style="width:100%;max-width:960px;">
+    <div class="eyebrow">Execution Roadmap</div>
+    <h2 style="margin-bottom:8px;">24-Month Build &amp; <span class="grad-green">Scale Plan</span></h2>
+    <div class="divider left"></div>
+    <p style="margin-bottom:24px;max-width:640px;">Phased delivery keeps the team focused, cash-flow positive early, and able to iterate based on real customer feedback before scaling GTM spend.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-phase">Now → M3</div>
+        <div class="tl-bar-wrap">
+          <div class="tl-bar" style="background:linear-gradient(90deg,var(--green),var(--green-light));width:100%;">
+            🌐 Website Live + Lead Capture + Referral Revenue + 25 Facilities Onboarded
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">M3 → M6</div>
+        <div class="tl-bar-wrap">
+          <div class="tl-bar" style="background:linear-gradient(90deg,#1B5C40,var(--green));width:88%;">
+            🛠 MVP SaaS: Lead Dashboard + Basic CRM + Stripe Billing + Supabase Auth
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">M6 → M9</div>
+        <div class="tl-bar-wrap">
+          <div class="tl-bar" style="background:linear-gradient(90deg,#b35c35,var(--terra));width:76%;">
+            🤖 AI Lead Scoring + Nurture Automation + Tour Scheduler + Mobile App Beta
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">M9 → M15</div>
+        <div class="tl-bar-wrap">
+          <div class="tl-bar" style="background:linear-gradient(90deg,#1a4a6e,#2d7bb8);width:68%;">
+            📊 Analytics Suite + Benchmarking + Reputation Manager + Partner Channel Launch
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">M15 → M18</div>
+        <div class="tl-bar-wrap">
+          <div class="tl-bar" style="background:linear-gradient(90deg,#7a5200,var(--gold));width:56%;">
+            🏢 Enterprise Tier + Multi-Location + White-Label + EHR API Integrations
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">M18 → M24</div>
+        <div class="tl-bar-wrap">
+          <div class="tl-bar" style="background:linear-gradient(90deg,#4a1a6e,#8b3db8);width:44%;">
+            🚀 Series A Fundraise Ready — 200+ Facilities, $2.4M ARR, National Expansion
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;" class="g4">
+      <div class="card" style="text-align:center;padding:14px 10px;">
+        <div style="font-size:1.5rem;margin-bottom:6px;">👤</div>
+        <strong style="font-size:clamp(12px,1.4vw,15px);">Hire #1: Full-Stack Dev</strong>
+        <p style="font-size:clamp(10px,1.1vw,12px);">Month 1 — builds SaaS MVP</p>
+      </div>
+      <div class="card" style="text-align:center;padding:14px 10px;">
+        <div style="font-size:1.5rem;margin-bottom:6px;">📞</div>
+        <strong style="font-size:clamp(12px,1.4vw,15px);">Hire #2: Sales Rep</strong>
+        <p style="font-size:clamp(10px,1.1vw,12px);">Month 3 — facility outreach</p>
+      </div>
+      <div class="card" style="text-align:center;padding:14px 10px;">
+        <div style="font-size:1.5rem;margin-bottom:6px;">🎨</div>
+        <strong style="font-size:clamp(12px,1.4vw,15px);">Hire #3: Growth Marketer</strong>
+        <p style="font-size:clamp(10px,1.1vw,12px);">Month 6 — SEO + content</p>
+      </div>
+      <div class="card" style="text-align:center;padding:14px 10px;">
+        <div style="font-size:1.5rem;margin-bottom:6px;">🤝</div>
+        <strong style="font-size:clamp(12px,1.4vw,15px);">Hire #4: Customer Success</strong>
+        <p style="font-size:clamp(10px,1.1vw,12px);">Month 9 — retention focus</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     S12 — NEXT STEPS / CTA
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s12">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 100%, rgba(45,106,79,.25) 0%, transparent 60%);"></div>
+
+  <div style="width:100%;max-width:920px;text-align:center;position:relative;z-index:2;">
+    <div class="eyebrow">Ready to Execute</div>
+    <h2 style="margin-bottom:14px;">Your Next <span class="grad-terra">Five Moves</span></h2>
+    <div class="divider"></div>
+    <p style="max-width:600px;margin:0 auto 36px;">The infrastructure is built. The market is massive. The monetization model is proven at scale by A Place for Mom ($160M revenue). NestWell can capture a significant slice with a leaner, tech-first approach.</p>
+
+    <div class="g2" style="text-align:left;max-width:760px;margin:0 auto 32px;">
+      <div class="revenue-stream" style="border-left-color:var(--green-light);">
+        <div class="rs-icon">1️⃣</div>
+        <div>
+          <strong style="font-size:clamp(13px,1.5vw,16px);">Activate Referral Revenue (This Week)</strong>
+          <p style="font-size:clamp(11px,1.2vw,14px);">Cold email 50 local senior facilities. Offer free profile listing. Close 3–5 on referral agreements.</p>
+        </div>
+      </div>
+      <div class="revenue-stream" style="border-left-color:var(--terra);">
+        <div class="rs-icon">2️⃣</div>
+        <div>
+          <strong style="font-size:clamp(13px,1.5vw,16px);">Launch Google Ads — Family Intent Keywords</strong>
+          <p style="font-size:clamp(11px,1.2vw,14px);">$500/mo budget on "assisted living near me" + "memory care [city]." Feed leads into advisor workflow.</p>
+        </div>
+      </div>
+      <div class="revenue-stream" style="border-left-color:var(--green-light);">
+        <div class="rs-icon">3️⃣</div>
+        <div>
+          <strong style="font-size:clamp(13px,1.5vw,16px);">Hire One Developer (Month 1)</strong>
+          <p style="font-size:clamp(11px,1.2vw,14px);">Full-stack Next.js + Supabase engineer. $90–120K salary or fractional contractor. Build SaaS MVP in 90 days.</p>
+        </div>
+      </div>
+      <div class="revenue-stream" style="border-left-color:var(--terra);">
+        <div class="rs-icon">4️⃣</div>
+        <div>
+          <strong style="font-size:clamp(13px,1.5vw,16px);">Publish 12 SEO Articles (Month 1–3)</strong>
+          <p style="font-size:clamp(11px,1.2vw,14px);">Target long-tail: "cost of memory care in [city]", "signs parent needs assisted living." Organic leads compound.</p>
+        </div>
+      </div>
+      <div class="revenue-stream" style="border-left-color:var(--gold);grid-column:1/-1;">
+        <div class="rs-icon">5️⃣</div>
+        <div>
+          <strong style="font-size:clamp(13px,1.5vw,16px);">Close 5 Pilot Facilities on NestWell Pro Beta (Month 3)</strong>
+          <p style="font-size:clamp(11px,1.2vw,14px);">Give 3-month free access in exchange for weekly feedback sessions and a written case study. Use to validate product-market fit before scaling GTM.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <div class="tag" style="font-size:clamp(12px,1.4vw,16px);padding:10px 22px;">nestwell.care ✓ Live</div>
+      <div class="tag terra" style="font-size:clamp(12px,1.4vw,16px);padding:10px 22px;">NestWell Pro → Build in 90 Days</div>
+      <div class="tag gold" style="font-size:clamp(12px,1.4vw,16px);padding:10px 22px;">Target: $2.4M ARR by Month 24</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.deck -->
+
+<!-- Navigation -->
+<div class="nav">
+  <button class="nav-btn" onclick="prev()" title="Previous slide">←</button>
+  <span class="counter"><span id="cur">1</span> / <span id="tot"></span></span>
+  <button class="nav-btn" onclick="next()" title="Next slide">→</button>
+</div>
+
+<script>
+/* ── Chart.js: Revenue Projection ─────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  const ctx = document.getElementById('revenueChart');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12','M15','M18','M21','M24'],
+      datasets: [
+        {
+          label: 'SaaS MRR ($K)',
+          data: [0,0,4,8,14,20,28,36,44,55,68,82,120,155,180,200],
+          borderColor: '#52B788',
+          backgroundColor: 'rgba(82,183,136,.12)',
+          borderWidth: 2.5,
+          fill: true,
+          tension: 0.45,
+          pointRadius: 3,
+          pointBackgroundColor: '#52B788',
+        },
+        {
+          label: 'Referral Fees ($K)',
+          data: [1,2,4,6,8,10,12,14,18,22,26,30,42,55,65,72],
+          borderColor: '#D4855A',
+          backgroundColor: 'rgba(212,133,90,.08)',
+          borderWidth: 2,
+          fill: true,
+          tension: 0.45,
+          pointRadius: 3,
+          pointBackgroundColor: '#D4855A',
+          borderDash: [0,0],
+        },
+        {
+          label: 'Affiliate + Ads ($K)',
+          data: [0,0,1,1,2,3,4,5,6,7,8,10,14,18,22,28],
+          borderColor: '#F4C842',
+          backgroundColor: 'rgba(244,200,66,.06)',
+          borderWidth: 1.5,
+          fill: true,
+          tension: 0.45,
+          pointRadius: 2,
+          pointBackgroundColor: '#F4C842',
+          borderDash: [5,3],
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          display: true,
+          position: 'top',
+          align: 'end',
+          labels: { color: 'rgba(240,244,241,.65)', font: { size: 11 }, boxWidth: 16, padding: 16 }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(14,22,18,.95)',
+          borderColor: 'rgba(255,255,255,.12)',
+          borderWidth: 1,
+          titleColor: '#F0F4F1',
+          bodyColor: 'rgba(240,244,241,.7)',
+          callbacks: {
+            label: ctx => ` ${ctx.dataset.label}: $${ctx.parsed.y}K`
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: 'rgba(255,255,255,.05)' },
+          ticks: { color: 'rgba(240,244,241,.45)', font: { size: 10 } }
+        },
+        y: {
+          grid: { color: 'rgba(255,255,255,.05)' },
+          ticks: {
+            color: 'rgba(240,244,241,.45)',
+            font: { size: 10 },
+            callback: v => `$${v}K`
+          },
+          beginAtZero: true
+        }
+      }
+    }
+  });
+});
+
+/* ── Slide Navigation ─────────────────────────────────────── */
+let cur = 1;
+const slides = document.querySelectorAll('.slide');
+const total  = slides.length;
+document.getElementById('tot').textContent = total;
+
+function showSlide(n) {
+  n = Math.max(1, Math.min(n, total));
+  slides.forEach((s, i) => s.classList.toggle('active', i === n - 1));
+  cur = n;
+  document.getElementById('cur').textContent  = n;
+  document.getElementById('prog').style.width = (n / total * 100) + '%';
+  document.getElementById('slide-label').textContent = `${n} / ${total}`;
+}
+
+function next() { showSlide(cur + 1); }
+function prev() { showSlide(cur - 1); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+  if (e.key === 'ArrowLeft')                    { e.preventDefault(); prev(); }
+});
+
+/* Swipe support */
+let startX = 0;
+document.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - startX;
+  if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
+}, { passive: true });
+
+showSlide(1);
+</script>
+</body>
+</html>
